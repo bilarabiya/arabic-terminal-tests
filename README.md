@@ -1,10 +1,22 @@
+<div align="center" dir="rtl">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/header-dark.png">
+  <img alt="الاختبارات" width="420" src="images/header-light.png">
+</picture>
+
+### كيف ينبغي أن تظهر العربية في الطرفيات
+
+
+</div>
+
 <div dir="rtl">
 
-# اختبارات العربية في الطرفيات
+ست وخمسون حالة: وصل الحروف، والاتجاه، والتشكيل، والفارسية والأردية، والكلمات المقطوعة عند حافة النافذة. يستعملها من يبني طرفية ليعرف ما يعمل عنده وما لا يعمل.
 
-ست وخمسون حالة تبين كيف ينبغي أن تظهر العربية في الطرفية: وصل الحروف، والاتجاه، والتشكيل، والفارسية والأردية، والكلمات المقطوعة عند حافة النافذة. يستعملها من يبني طرفية ليعرف ما يعمل عنده وما لا يعمل.
+## اختبر بالنظر
 
-لتجربة طرفيتك بالنظر، شغل هذا الأمر فيها ثم قارن بالصورة أدناه:
+شغل هذا الأمر في طرفيتك ثم قارن بالصورة:
 
 </div>
 
@@ -14,64 +26,70 @@ python3 show.py
 
 <div dir="rtl">
 
-لا يهم إن كانت الأسطر على يمين النافذة أو يسارها، المهم ترتيب الحروف ووصلها. الشرح الكامل لمن يبني طرفية في القسم الإنجليزي.
+لا يهم إن كانت الأسطر على يمين النافذة أو يسارها، المهم ترتيب الحروف ووصلها. ويعرض `python3 show.py rtl wide` الحالات التي تبدأ أسماؤها بهاتين الكلمتين فقط.
 
-بعض الطرفيات لا ترتب العربية حتى يطلب البرنامج ذلك، فجرب معها `python3 show.py --ask`.
+بعض الطرفيات لا ترتب العربية حتى يطلب البرنامج ذلك، فجرب معها `python3 show.py --ask`. يرسل أولا `ESC [ 8 h` و `ESC [ ? 2501 h` كما في [BiDi in Terminal Emulators](https://terminal-wg.pages.freedesktop.org/bidi/).
 
 </div>
 
----
+<p align="center"><img alt="الحالات كما تعرضها st-arabic" src="images/expected.png"></p>
 
-# Arabic terminal tests
+<div dir="rtl">
 
-56 cases that say how Arabic should appear in a terminal: joined letters, direction, diacritics, Persian and Urdu, and words cut at the edge of the window. They are for people who build terminals.
+المربعات الصغيرة حروف صينية ورمز لا توجد في خطوط الجهاز الذي أخذت عليه الصورة. وحالات الكلمات المقطوعة الأربع تحتاج نافذة ضيقة، فلا يختبرها إلا البرنامج التالي.
 
-## Check by eye
+## اختبر ببرنامج
 
-Run `python3 show.py` in the terminal and compare with this picture. `python3 show.py rtl wide` shows only the cases whose names start with those words. Whether a line sits on the left or the right of the window does not matter. The small boxes in the picture are Chinese letters and an emoji missing from the fonts of that computer. The four wrap cases need a narrow window, so they are checked only by the program below.
-
-![The cases drawn by st-arabic](images/expected.png)
-
-Some terminals leave Arabic alone until a program asks for it. `python3 show.py --ask` asks first, with `ESC [ 8 h` and `ESC [ ? 2501 h` from [BiDi in Terminal Emulators](https://terminal-wg.pages.freedesktop.org/bidi/).
-
-## Check with a program
+</div>
 
 ```sh
 python3 check.py ./your-adapter
 ```
 
-An adapter is a small program that runs your layout code. It reads one case per line: the number of columns, a tab, then the text. For each it prints one line of JSON, with an entry for every row on the screen:
+<div dir="rtl">
+
+الوصلة برنامج صغير يشغل شفرة العرض في طرفيتك. تقرأ حالة في كل سطر: عدد الأعمدة ثم علامة جدولة ثم النص. وتكتب لكل حالة سطر JSON واحدا، فيه عنصر لكل صف على الشاشة:
+
+</div>
 
 ```json
 [{"order": [2, 1, 0], "forms": ["initial", "medial", "final"]}]
 ```
 
-1. Letters are counted from 0 in the order they were typed. A letter and its marks count as one. So do invisible joiners with the letter before them.
-2. `order` lists the letters of the row as seen from left to right.
-3. `forms` gives the shape of each letter of the row in the order typed: `isolated`, `initial`, `medial`, `final`, or `none` for anything that is not an Arabic letter which can join. A lam alef drawn as one shape still counts as a lam and an alef.
+<div dir="rtl">
 
-`example-adapter.py` behaves like a terminal with no Arabic support, and every case fails with it. The adapter of [st-arabic](https://github.com/bilarabiya/st-arabic) is `test/shared.c`.
+1. ترقم الحروف من الصفر بترتيب كتابتها. ويعد الحرف وتشكيله واحدا، وكذلك علامات الوصل الخفية مع الحرف الذي قبلها.
+2. `order` حروف الصف كما ترى من اليسار إلى اليمين.
+3. `forms` شكل كل حرف في الصف بترتيب الكتابة: `isolated` منفرد، و `initial` في أول الكلمة، و `medial` في وسطها، و `final` في آخرها، و `none` لما ليس حرفا عربيا يقبل الوصل. و«لا» المرسومة شكلا واحدا تبقى لاما وألفا.
 
-## Two levels
+يتصرف `example-adapter.py` كطرفية لا تدعم العربية، فتفشل معه الحالات كلها. ووصلة [st-arabic](https://github.com/bilarabiya/st-arabic) هي الملف `test/shared.c` فيها.
 
-1. **standard**, 52 cases. The answer follows from the Unicode rules for direction ([UAX 9](https://www.unicode.org/reports/tr9/)) and joining. The direction of each line comes from its first strong letter.
-2. **choice**, 4 cases. Unicode does not settle these for a terminal: table columns and file names. The answers are what st-arabic does, and another terminal may reasonably differ. They do not affect the exit code.
+## مستويان
 
-## Results so far
+1. **standard**، 52 حالة. جوابها من قواعد يونيكود للاتجاه ([UAX 9](https://www.unicode.org/reports/tr9/)) والوصل. ويحدد أول حرف له اتجاه اتجاه السطر.
+2. **choice**، 4 حالات. لا يحسمها يونيكود للطرفيات: أعمدة الجداول وأسماء الملفات. أجوبتها ما تفعله st-arabic، وقد تختلف طرفية أخرى دون أن تكون مخطئة. ولا تؤثر في نتيجة الأمر.
 
-1. **st-arabic**: all 56 cases, checked by program.
-2. **Kitty nightly of 21 December 2026**: checked by eye, without the wrap cases. With `--ask` the order and joining are right in every standard case, but lam alef takes one box and leaves a gap inside the word. Table columns and a file name on its own follow the direction of the whole line, unlike the choices here. Without asking, letters join but the words of a sentence run from left to right.
+## النتائج حتى الآن
 
-Results for other terminals are welcome.
+1. **st-arabic**: تنجح في الحالات الست والخمسين، باختبار البرنامج.
+2. **Kitty**، نسخة التطوير ليوم 21 ديسمبر 2026: جربت بالنظر دون حالات الكلمات المقطوعة. مع <code dir="ltr">--ask</code> الترتيب والوصل صحيحان في كل الحالات القياسية، لكن «لا» تأخذ خانة واحدة وتترك فراغا داخل الكلمة. وتتبع أعمدة الجداول واسم الملف المنفرد اتجاه السطر كله، خلافا لاختيارنا هنا. ودون <code dir="ltr">--ask</code> تتصل الحروف، لكن كلمات الجملة تسير من اليسار إلى اليمين.
 
-## Where the answers come from
+نرحب بنتائج الطرفيات الأخرى.
 
-`reference.py` works them out with ICU, the Unicode library used by browsers, and not with any terminal. To add a case, add a line to `inputs.tsv` and run `python3 reference.py`. It needs ICU installed on Linux. `check.py` and `show.py` need only Python.
+## من أين الأجوبة؟
 
-## Not covered yet
+يحسبها `reference.py` بمكتبة ICU، مكتبة يونيكود التي تستعملها المتصفحات، لا بطرفية بعينها. لإضافة حالة أضف سطرا إلى `inputs.tsv` ثم شغل `python3 reference.py`، ويحتاج إلى ICU على لينكس. أما `check.py` و `show.py` فلا يحتاجان إلا إلى بايثون.
 
-Cursor movement, mouse selection, copying, and programs that move the cursor while drawing.
+## ما لا تشمله بعد
 
-## License
+حركة المؤشر، والتحديد بالفأرة، والنسخ، والبرامج التي تحرك المؤشر أثناء الرسم.
 
-MIT. See [LICENSE](LICENSE).
+</div>
+
+<br>
+
+<div align="center" dir="rtl">
+
+جزء من [بالعربية](https://github.com/bilarabiya) · رخصة MIT
+
+</div>
