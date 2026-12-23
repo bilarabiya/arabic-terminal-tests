@@ -12,6 +12,8 @@ join-persian	standard	40	پنجاه گفت چرا ژاله	Persian letters
 join-urdu	standard	40	ٹھیک ہے	Urdu letters
 join-zwnj	standard	40	می‌خواهم	A zero width non joiner keeps two letters apart and takes no cell
 join-zwj	standard	40	ه‍	A zero width joiner shows a joining form at the end
+join-persian-ye	standard	40	علی کتابی	Persian yeh and kaf
+join-tanween	standard	40	شكرًا كتابًا	Tanween before or on the last alef
 marks-basmala	standard	40	بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ	Marks stay with their letters and take no cell
 marks-two	standard	40	مُعَلِّم	Two marks on one letter
 marks-latin	standard	40	é مرحبا	A combining accent on a Latin letter
@@ -26,18 +28,29 @@ rtl-english	standard	40	كتبت في vim اليوم	An English word inside a se
 rtl-two-english	standard	40	افتح visual studio الآن	Two English words keep their order
 rtl-english-brackets	standard	40	برنامج (vim) جيد	English inside brackets
 rtl-ends-english	standard	40	أستعمل linux.	A full stop after English at the end of a right to left line
+rtl-persian-digits	standard	40	سال ۱۴۰۳ بود	Persian digits keep their own order
+rtl-guillemets	standard	40	قال «مرحبا» ثم	Arabic quotes face the right way
+rtl-square-brackets	standard	40	انظر [الملحق] هنا	Square brackets face the right way
+rtl-decimal	standard	40	السعر 12.50 ريال	A decimal point inside a number
+rtl-arabic-decimal	standard	40	النسبة ٣٫١٤ تقريبا	The Arabic decimal separator
+rtl-thousands	standard	40	العدد ١٬٠٠٠ فقط	The Arabic thousands separator
+rtl-negative	standard	40	الحرارة -5 اليوم	A minus sign before a number
+rtl-url	standard	40	زر https://example.com/a الآن	A web address inside a sentence
+rtl-command	standard	40	شغل `make test` الآن	A command between backticks
 ltr-one-word	standard	40	open مرحبا now	An Arabic word inside an English line
 ltr-two-words	standard	40	open مرحبا بالعالم now	Two Arabic words change places
 ltr-colon	standard	40	name: أحمد علي	A label then Arabic
 ltr-digits	standard	40	total عدد 12 left	A number after Arabic in an English line
 ltr-path	standard	40	/home/user/ملفات/صور	Folder names in a path
 ltr-prompt	standard	40	user$ echo مرحبا	A command being typed
+ltr-guillemets	standard	40	he said «مرحبا» twice	Quotes around Arabic in an English line
 wide-chinese	standard	40	漢字 مرحبا 漢字	Letters two cells wide beside Arabic
 wide-emoji	standard	40	مرحبا 😀 أهلا	An emoji inside Arabic
 hebrew	standard	40	שלום עולם 12	Hebrew has direction but no joining
 wrap-rtl	standard	12	ذهب المستكشفون إلى	A word cut at the edge stays joined
 wrap-ltr	standard	12	abcd ef المستكشفون	The next row keeps the direction of the line
 wrap-rtl-english	standard	12	ذهب المعلم linux اليوم	A next row that starts with English keeps the right to left direction
+wrap-long-word	standard	6	المستكشفون	One word longer than the line
 columns-lines	choice	40	│ الاسم │ أحمد │ name │	Table columns stay in place
 columns-pipes	choice	40	| الاسم | أحمد | 12 |	The same with plain pipes
 columns-spaces	choice	40	صور    ملفات    notes	Columns made of spaces stay in place
