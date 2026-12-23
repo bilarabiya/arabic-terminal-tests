@@ -1,0 +1,44 @@
+id	level	columns	text	about
+join-word	standard	40	بيت	Three letters join: initial, medial, final
+join-stops	standard	40	دار	Letters that never join to the next one stay apart
+join-mixed	standard	40	مدرسة	Joining starts again after a letter that stops it
+join-hamza	standard	40	جاءت	A hamza on the line joins to nothing
+join-carriers	standard	40	آأإؤئ	Hamza on its carriers
+join-kashida	standard	40	مـــد	A kashida joins on both sides
+join-lam-alef	standard	40	سلام بلا لا	Lam then alef, joined to the letter before and alone
+join-lam-alef-kinds	standard	40	الأحمد الإسلام الآن	Lam with the other kinds of alef
+join-lam-alef-mark	standard	40	لَا	A mark between lam and alef does not part them
+join-persian	standard	40	پنجاه گفت چرا ژاله	Persian letters
+join-urdu	standard	40	ٹھیک ہے	Urdu letters
+join-zwnj	standard	40	می‌خواهم	A zero width non joiner keeps two letters apart and takes no cell
+join-zwj	standard	40	ه‍	A zero width joiner shows a joining form at the end
+marks-basmala	standard	40	بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ	Marks stay with their letters and take no cell
+marks-two	standard	40	مُعَلِّم	Two marks on one letter
+marks-latin	standard	40	é مرحبا	A combining accent on a Latin letter
+rtl-sentence	standard	40	ذهب أحمد إلى المكتبة.	A sentence and its full stop
+rtl-question	standard	40	كيف حالك؟ بخير، شكرا!	Arabic punctuation
+rtl-brackets	standard	40	سنة (ألفين) وأربعة	Brackets face the right way
+rtl-arabic-digits	standard	40	سنة ٢٠٠٤ كانت	Arabic digits keep their own order
+rtl-western-digits	standard	40	سنة 2004 كانت	Western digits keep their own order
+rtl-date	standard	40	يوم 23/12/2004 صباحا	A date inside a sentence
+rtl-percent	standard	40	نسبة 45% اليوم	A percent sign beside a number
+rtl-english	standard	40	كتبت في vim اليوم	An English word inside a sentence
+rtl-two-english	standard	40	افتح visual studio الآن	Two English words keep their order
+rtl-english-brackets	standard	40	برنامج (vim) جيد	English inside brackets
+rtl-ends-english	standard	40	أستعمل linux.	A full stop after English at the end of a right to left line
+ltr-one-word	standard	40	open مرحبا now	An Arabic word inside an English line
+ltr-two-words	standard	40	open مرحبا بالعالم now	Two Arabic words change places
+ltr-colon	standard	40	name: أحمد علي	A label then Arabic
+ltr-digits	standard	40	total عدد 12 left	A number after Arabic in an English line
+ltr-path	standard	40	/home/user/ملفات/صور	Folder names in a path
+ltr-prompt	standard	40	user$ echo مرحبا	A command being typed
+wide-chinese	standard	40	漢字 مرحبا 漢字	Letters two cells wide beside Arabic
+wide-emoji	standard	40	مرحبا 😀 أهلا	An emoji inside Arabic
+hebrew	standard	40	שלום עולם 12	Hebrew has direction but no joining
+wrap-rtl	standard	12	ذهب المستكشفون إلى	A word cut at the edge stays joined
+wrap-ltr	standard	12	abcd ef المستكشفون	The next row keeps the direction of the line
+wrap-rtl-english	standard	12	ذهب المعلم linux اليوم	A next row that starts with English keeps the right to left direction
+columns-lines	choice	40	│ الاسم │ أحمد │ name │	Table columns stay in place
+columns-pipes	choice	40	| الاسم | أحمد | 12 |	The same with plain pipes
+columns-spaces	choice	40	صور    ملفات    notes	Columns made of spaces stay in place
+file-name	choice	40	ملف.txt	A file name on its own keeps its ending last
