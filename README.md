@@ -50,7 +50,7 @@ An adapter is a small program that runs your layout code. It reads one case per 
 2. `order` lists the letters of the row as seen from left to right.
 3. `forms` gives the shape of each letter of the row in the order typed: `isolated`, `initial`, `medial`, `final`, or `none` for anything that is not an Arabic letter which can join. A lam alef drawn as one shape still counts as a lam and an alef.
 
-`example-adapter.py` behaves like a terminal with no Arabic support, and every case fails with it. The adapter of [st-arabic](https://github.com/saeeedhany/st-arabic) is `test/shared.c`.
+`example-adapter.py` behaves like a terminal with no Arabic support, and every case fails with it. The adapter of [st-arabic](https://github.com/bilarabiya/st-arabic) is `test/shared.c`.
 
 ## Two levels
 
