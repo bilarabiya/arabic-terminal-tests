@@ -32,7 +32,7 @@ python3 show.py
 
 </div>
 
-<p align="center"><img alt="الحالات كما تعرضها st-arabic" src="images/expected.png"></p>
+<p align="center"><img alt="الحالات كما تعرضها st-arabic" src="images/cases.png"></p>
 
 <div dir="rtl">
 
