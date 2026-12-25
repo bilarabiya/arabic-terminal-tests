@@ -1,9 +1,9 @@
 import ctypes
 import csv
-import glob
 import json
 import re
 import unicodedata
+from ctypes.util import find_library
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -14,12 +14,11 @@ AUTO = 0xFE
 
 class Icu:
     def __init__(self):
-        paths = glob.glob("/usr/lib/**/libicuuc.so.*", recursive=True)
-        if not paths:
+        name = find_library("icuuc")
+        if not name:
             raise SystemExit("ICU was not found")
-        path = sorted(paths, key=len)[0]
-        self.version = re.search(r"so\.(\d+)", path).group(1)
-        self.lib = ctypes.CDLL(path)
+        self.version = re.search(r"so\.(\d+)", name).group(1)
+        self.lib = ctypes.CDLL(name)
         self.call("ubidi_open").restype = ctypes.c_void_p
 
     def call(self, name):
