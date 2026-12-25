@@ -1,0 +1,30 @@
+name: test
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 5 * * 1"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libicu74 libx11-dev libxft-dev libfribidi-dev pkg-config
+      - name: The answers are the ones Unicode gives
+        run: python3 reference.py && git diff --exit-code cases.json
+      - name: Every case can be shown
+        run: python3 show.py > /dev/null
+      - name: The right answers pass
+        run: |
+          python3 -c 'import json; [print(json.dumps(c["rows"])) for c in json.load(open("cases.json"))]' > right
+          python3 check.py cat right
+      - name: A terminal without Arabic fails
+        run: if python3 check.py python3 example-adapter.py; then exit 1; fi
+      - name: st-arabic passes every case
+        run: |
+          git clone --depth 1 https://github.com/bilarabiya/st-arabic
+          make -C st-arabic test/shared
+          python3 check.py st-arabic/test/shared | tee result
+          grep -qx "choice: 4 of 4" result
