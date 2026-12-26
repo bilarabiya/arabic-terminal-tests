@@ -7,6 +7,10 @@
 
 ### كيف ينبغي أن تظهر العربية في الطرفيات
 
+<a href="https://github.com/bilarabiya/arabic-terminal-tests/actions/workflows/test.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/arabic-terminal-tests/tests-dark.svg"><img alt="الاختبارات" src="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/arabic-terminal-tests/tests-light.svg"></picture></a>
+<a href="https://github.com/bilarabiya/arabic-terminal-tests/blob/main/LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/arabic-terminal-tests/license-dark.svg"><img alt="الرخصة" src="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/arabic-terminal-tests/license-light.svg"></picture></a>
+<a href="https://bilarabiya.github.io/projects/arabic-terminal-tests/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/arabic-terminal-tests/page-dark.svg"><img alt="الشرح في الموقع" src="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/arabic-terminal-tests/page-light.svg"></picture></a>
+
 
 </div>
 
